@@ -1,4 +1,4 @@
-const scaleConvertion = 0.68;
+const scaleConvertion = 1;
 
 export function loadTactilButtonFunction(scene) {
     scene.touchLeft = false;
