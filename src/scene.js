@@ -31,19 +31,30 @@ export function create()
 
     loadObject01(this);
 
-    loadColliderfunction(this)
+    loadColliderfunction(this);
     loadCursorfunction(this);
-    loadTactilButtonFunction(this)
+    loadTactilButtonFunction(this);
+
+    // FPS TEXT
+    // this.fpsText = this.add.text(20, 20, '', {
+    //     fontSize: '32px',
+    //     fill: '#000000'
+    // }).setScrollFactor(0);
 
     this.startMainChrono = () => startMainChrono(this);
     this.spawnObjects = () => spawnObjects(this);
     startPreChrono(this);
 }
+
 export function update()
 {
     if (this.gameBegin && !this.gameOver){
-    parameterControlfunction(this);
+        parameterControlfunction(this);
     }
+
+    // Update FPS
+    // this.fpsText.setText('FPS: ' + Math.floor(this.game.loop.actualFps));
+
     gameOverScreenFunction(this);
 }
 

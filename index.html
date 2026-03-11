@@ -2,11 +2,13 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <script src="//cdn.jsdelivr.net/npm/phaser@3.11.0/dist/phaser.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <script src="//cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
     <title>Witch Mania : mini-game 01</title>
     <style type="text/css">
         body {
             margin: 0;
+            overflow: hidden;
         }
     </style>
 </head>
@@ -18,19 +20,26 @@ const config = {
     type: Phaser.AUTO,
     width: 1920,
     height: 1080,
+    scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH,
+        width: 1920,
+        height: 1080
+    },
+    fps: {
+        min: 10,
+        target: 120,
+        forceSetTimeOut: true
+    },
     physics: {
         default: 'arcade',
         arcade: {
-            debug: false,
-            fps: 60
+            debug: false
         }
     },
-    scene: {
-        preload: preload,
-        create: create,
-        update: update
-    }
+    scene: { preload, create, update }
 };
+
 
 new Phaser.Game(config);
 </script>
