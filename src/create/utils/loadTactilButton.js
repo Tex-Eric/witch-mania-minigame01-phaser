@@ -4,17 +4,49 @@ export function loadTactilButtonFunction(scene) {
     scene.touchLeft = false;
     scene.touchRight = false;
 
+    const widthButton = 136;
+    const lentghButton= 131;
+
     scene.buttonControlLeft = scene.add
-        .image(180, 770, 'BoutonG')
-        .setScale(scaleConvertion)
+        .image(130, 705, 'BoutonG')
+        .setOrigin(0) 
         .setScrollFactor(0)
-        .setInteractive({ useHandCursor: true });
+    scene.buttonControlLeft.setInteractive(
+        new Phaser.Geom.Rectangle(
+            -((widthButton*3) - widthButton)/2,
+            -((lentghButton*3) - widthButton)/2,
+            widthButton*3,
+            lentghButton*3),
+        Phaser.Geom.Rectangle.Contains
+    );
+    // scene.add.rectangle(
+    //     130 - ((widthButton*3) - widthButton) /2,
+    //     705 - ((lentghButton*3) - lentghButton) / 2,
+    //     widthButton*3, lentghButton*3,
+    //     0xff0000,
+    //     0.3
+    // ).setOrigin(0).setScrollFactor(0);
 
     scene.buttonControlRight = scene.add
-        .image(1385, 770, 'BoutonD')
+        .image(1325, 705, 'BoutonD')
+        .setOrigin(0)
         .setScale(scaleConvertion)
         .setScrollFactor(0)
-        .setInteractive({ useHandCursor: true });
+    scene.buttonControlRight.setInteractive(
+        new Phaser.Geom.Rectangle(
+            -((widthButton*3) - widthButton)/2,
+            -((lentghButton*3) - widthButton)/2,
+            widthButton*3,
+            lentghButton*3),
+        Phaser.Geom.Rectangle.Contains,
+    );
+    // scene.add.rectangle(
+    //     1325 - ((widthButton*3) - widthButton) /2,
+    //     705 - ((lentghButton*3) - lentghButton) / 2,
+    //     widthButton*3, lentghButton*3,
+    //     0x096FC8,
+    //     0.3
+    // ).setScale(scaleConvertion).setOrigin(0).setScrollFactor(0);
 
     scene.buttonControlLeft
         .on('pointerdown', () => { scene.touchLeft = true; })
