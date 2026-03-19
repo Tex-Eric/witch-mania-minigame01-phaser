@@ -8,6 +8,8 @@ export function loadAssets(scene) {
     scene.load.image('Piece02', 'asset/MiniJeu01BrouillonPiece02.png');
     scene.load.image('Piece03', 'asset/MiniJeu01BrouillonPiece03.png');
 
+    scene.load.image('PieceBonus', 'asset/MiniJeu01BrouillonPiece04.png');
+
     scene.load.image('BoutonD', 'asset/MiniJeu01BrouillonBoutonDroite.png');
     scene.load.image('BoutonG', 'asset/MiniJeu01BrouillonBoutonGauche.png');
 

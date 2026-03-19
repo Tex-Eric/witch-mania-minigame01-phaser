@@ -36,6 +36,11 @@ const OBJECT_CONFIG = {
         startVelocity: { x: 250,   y: 250 },
         endVelocity:   { x: 0,   y: 400 },
         duration: 400
+    },
+    PieceBonus: {
+        startVelocity: { x: 250,   y: 250 },
+        endVelocity:   { x: 0,   y: 400 },
+        duration: 400
     }
 };
 
@@ -109,7 +114,29 @@ function spawnObjectFunction() {
         duration: cfg.duration,
         ease: 'Linear'
     });
+}
 
+function spawnOneObjectFunction(key) {
+    const positions = [
+        { x: 240, y: 400 },
+        { x: 325, y: 260 },
+        { x: 500, y: 205 }
+    ];
+
+    const pos = Phaser.Math.RND.pick(positions);
+
+    const obj = this.object01.create(pos.x, pos.y, key);
+
+    const cfg = OBJECT_CONFIG[key];
+    obj.setVelocity(cfg.startVelocity.x, cfg.startVelocity.y);
+
+    this.tweens.add({
+        targets: obj.body.velocity,
+        x: cfg.endVelocity.x,
+        y: cfg.endVelocity.y,
+        duration: cfg.duration,
+        ease: 'Linear'
+    });
 }
 
 function scheduleNextSpawn(scene) {
@@ -123,4 +150,29 @@ function scheduleNextSpawn(scene) {
 }
 export function spawnObjects(scene) {
     scheduleNextSpawn(scene);
+}
+
+export function spawnUniqueObjects(scene, key, minTime, maxTime) {
+    if (scene._uniqueSpawnDone) return;
+
+    const spawnTime = Phaser.Math.Between(minTime, maxTime);
+
+    const event = scene.time.addEvent({
+        delay: 1000,
+        loop: true,
+        callback: () => {
+            const t = scene.chrono;
+            if (scene.gameOver) {
+                event.remove();
+                return;
+            }
+            if (!scene.gameBegin) return;
+            if (t === spawnTime) {
+                scene._uniqueSpawnDone = true;
+                event.remove();
+
+                spawnOneObjectFunction.call(scene, key);
+            }
+        }
+    });
 }

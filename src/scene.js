@@ -1,7 +1,7 @@
 import { loadOnlyBackground } from './create/background/onlyBackground.js';
 import { loadInvisibleBox2 } from './create/invisibleBox/invisibleBoxV2.js';
 import { loadYoungYaga } from './create/player/youngYaga.js';
-import { loadObject01, spawnObjects } from './create/prop/object.js';
+import { loadObject01, spawnObjects, spawnUniqueObjects } from './create/prop/object.js';
 import { startMainChrono } from './create/UIUX/chrono.js';
 import { startPreChrono } from './create/UIUX/preChrono.js';
 import { scoreTextfunction } from './create/UIUX/scoreText.js';
@@ -43,6 +43,7 @@ export function create()
 
     this.startMainChrono = () => startMainChrono(this);
     this.spawnObjects = () => spawnObjects(this);
+    spawnUniqueObjects(this, "PieceBonus", 21, 104);
     startPreChrono(this);
 }
 

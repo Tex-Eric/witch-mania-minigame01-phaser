@@ -33,10 +33,6 @@ const OBJECT_CONFIG = {
                 ease: 'Linear'
             });
 
-            // timeline.setCallback('onComplete', () => {
-            //     object.isHit = false;
-            // });
-
             object.hitTimeline = timeline;
             timeline.play();
         }
@@ -75,10 +71,6 @@ const OBJECT_CONFIG = {
                 duration: 733,
                 ease: 'Linear'
             });
-
-            // timeline.setCallback('onComplete', () => {
-            //     object.isHit = false;
-            // });
 
             object.hitTimeline = timeline;
             timeline.play();
@@ -119,9 +111,44 @@ const OBJECT_CONFIG = {
                 ease: 'Linear'
             });
 
-            // timeline.setCallback('onComplete', () => {
-            //     object.isHit = false;
-            // });
+            object.hitTimeline = timeline;
+            timeline.play();
+        }
+    },
+
+    PieceBonus: {
+        onHit: (player, object, scene) => {
+            if (object.hitTimeline) {
+                object.hitTimeline.stop();
+            }
+
+            object.body.velocity.x = 240;
+            object.body.velocity.y = -540;
+            object.body.velocity.duration = 208;
+            object.body.velocity.ease = 'Linear';
+
+            const timeline = scene.tweens.createTimeline();
+            timeline.add({
+                targets: object.body.velocity,
+                x: 360,
+                y: -120,
+                duration: 416,
+                ease: 'Linear'
+            });
+            timeline.add({
+                targets: object.body.velocity,
+                x: 240,
+                y: 120,
+                duration: 416,
+                ease: 'Linear'
+            });
+            timeline.add({
+                targets: object.body.velocity,
+                x: 90,
+                y: 540,
+                duration: 416,
+                ease: 'Linear'
+            });
 
             object.hitTimeline = timeline;
             timeline.play();
@@ -132,9 +159,6 @@ const OBJECT_CONFIG = {
 
 function colliderObject(player, object)
 {
-    // if (object.isHit) return;   // déjà en animation → on ignore
-    // object.isHit = true;
-
     const key = object.texture.key;
     const cfg = OBJECT_CONFIG[key];
     cfg.onHit(player, object, this);
@@ -160,6 +184,9 @@ function destroyObjectAndScore(object) {
         this.scoreObject03 += 1;
         this.scoreObject03Text.setText(this.scoreObject03+' b.p.');
         this.scoreFull += 5;
+        this.scoreFullText.setText(this.scoreFull+' points');
+    }else if(key === "PieceBonus"){
+        this.scoreFull += 20;
         this.scoreFullText.setText(this.scoreFull+' points');
     }
     object.destroy();
